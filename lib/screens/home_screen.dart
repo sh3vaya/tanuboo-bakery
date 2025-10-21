@@ -376,7 +376,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   Icon(Icons.cake, color: Color(0xFF5D4037)),
                   SizedBox(width: 8),
                   Text(
-                    'Bakery Bliss App 🍰',
+                    'Tanuboo🍰',
                     style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w600,
@@ -387,7 +387,7 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
               SizedBox(height: 8),
               Text(
-                'Bakery Bliss adalah aplikasi toko roti modern yang memudahkan '
+                'Tanubo adalah aplikasi toko roti modern yang memudahkan '
                     'pelanggan dalam memesan kue, roti, dan pastry favorit secara cepat dan praktis. '
                     'Didesain dengan antarmuka yang sederhana dan hangat untuk pecinta bakery sejati!',
                 style: TextStyle(fontSize: 13, color: Color(0xFF5D4037)),
@@ -398,7 +398,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 style: TextStyle(fontSize: 12, color: Colors.brown),
               ),
               Text(
-                'Dikembangkan oleh Tim Bakery Dev',
+                'Dikembangkan oleh Tim Tanuki Dev',
                 style: TextStyle(fontSize: 12, color: Colors.brown),
               ),
             ],
