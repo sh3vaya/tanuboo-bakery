@@ -4,6 +4,7 @@ class Item {
   final String description;
   final double price;
   final String imageUrl;
+  final String category;
 
   Item({
     required this.id,
@@ -11,15 +12,27 @@ class Item {
     required this.description,
     required this.price,
     required this.imageUrl,
+    required this.category,
   });
 
+  //CONSTRUCTOR FROM JSON
+  factory Item.fromJson(Map<String, dynamic> json) {
+    return Item(
+      id: json['id']?.toString() ?? '',
+      name: json['name'] ?? '',
+      description: json['description'] ?? '',
+      price: (json['price'] ?? 0).toDouble(),
+      imageUrl: json['imageUrl'] ?? json['image'] ?? '',
+      category: json['category'] ?? 'bread',
+    );
+  }
+
   void showInfo() {
-    print('Item: $name, Price: $price');
+    print('Item: $name, Price: $price, Category: $category'); //TAMBAH CATEGORY
   }
 }
 
 // Inheritance: Bread, Cake dan Drink turunan dari Item
-//class bread
 class Bread extends Item {
   final bool isWholeGrain;
 
@@ -36,7 +49,20 @@ class Bread extends Item {
           description: description,
           price: price,
           imageUrl: imageUrl,
+          category: 'bread', // SET CATEGORY OTOMATIS
         );
+
+  // TAMBAH CONSTRUCTOR FROM JSON UNTUK BREAD
+  factory Bread.fromJson(Map<String, dynamic> json) {
+    return Bread(
+      id: json['id']?.toString() ?? '',
+      name: json['name'] ?? '',
+      description: json['description'] ?? '',
+      price: (json['price'] ?? 0).toDouble(),
+      imageUrl: json['imageUrl'] ?? json['image'] ?? '',
+      isWholeGrain: json['isWholeGrain'] ?? false,
+    );
+  }
 
   @override
   void showInfo() {
@@ -44,7 +70,6 @@ class Bread extends Item {
   }
 }
 
-//class cake
 class Cake extends Item {
   final bool isPopular;
 
@@ -61,7 +86,20 @@ class Cake extends Item {
           description: description,
           price: price,
           imageUrl: imageUrl,
+          category: 'cake', // SET CATEGORY OTOMATIS
         );
+
+  //TAMBAH CONSTRUCTOR FROM JSON UNTUK CAKE
+  factory Cake.fromJson(Map<String, dynamic> json) {
+    return Cake(
+      id: json['id']?.toString() ?? '',
+      name: json['name'] ?? '',
+      description: json['description'] ?? '',
+      price: (json['price'] ?? 0).toDouble(),
+      imageUrl: json['imageUrl'] ?? json['image'] ?? '',
+      isPopular: json['isPopular'] ?? false,
+    );
+  }
 
   @override
   void showInfo() {
@@ -69,7 +107,6 @@ class Cake extends Item {
   }
 }
 
-//class minuman
 class Drink extends Item {
   final bool isRecommended;
 
@@ -86,11 +123,40 @@ class Drink extends Item {
           description: description,
           price: price,
           imageUrl: imageUrl,
+          category: 'drink', // SET CATEGORY OTOMATIS
         );
+
+  // TAMBAH CONSTRUCTOR FROM JSON UNTUK DRINK
+  factory Drink.fromJson(Map<String, dynamic> json) {
+    return Drink(
+      id: json['id']?.toString() ?? '',
+      name: json['name'] ?? '',
+      description: json['description'] ?? '',
+      price: (json['price'] ?? 0).toDouble(),
+      imageUrl: json['imageUrl'] ?? json['image'] ?? '',
+      isRecommended: json['isRecommended'] ?? false,
+    );
+  }
 
   @override
   void showInfo() {
     print('Drink: $name, Recommended: $isRecommended');
+  }
+}
+
+// TAMBAH HELPER FUNCTION UNTUK PARSE DATA DARI API
+Item parseItemFromJson(Map<String, dynamic> json) {
+  final category = json['category']?.toString().toLowerCase() ?? 'bread';
+  
+  switch (category) {
+    case 'bread':
+      return Bread.fromJson(json);
+    case 'cake':
+      return Cake.fromJson(json);
+    case 'drink':
+      return Drink.fromJson(json);
+    default:
+      return Item.fromJson(json); // fallback ke base Item
   }
 }
 

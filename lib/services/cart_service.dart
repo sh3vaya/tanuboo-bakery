@@ -1,15 +1,36 @@
 import 'package:flutter/foundation.dart'; 
 import '../models/cart_item.dart';
 import '../models/item.dart';
+import 'api_service.dart';
 
 class CartService with ChangeNotifier {
   final List<CartItem> _items = [];
+  List<Item> products = [];
+  bool isLoading = true;
 
   List<CartItem> get items => _items;
   
   int get totalItems => _items.fold(0, (sum, item) => sum + item.quantity);
   
   double get totalPrice => _items.fold(0.0, (sum, item) => sum + (item.item.price * item.quantity));
+
+  Future<void> loadProducts() async {
+    try {
+      isLoading = true;
+      notifyListeners();
+
+      final data = await ApiService.getProducts();
+      products = data.map((item) => parseItemFromJson(item)).toList(); // parseItemFromJson
+
+      isLoading = false;
+      notifyListeners();
+    } catch (e) {
+      print('Error loading products: $e');
+      products = dummyItems;
+      isLoading = false;
+      notifyListeners();
+    }
+  }
 
   void addToCart(Item item) {
     final existingIndex = _items.indexWhere((cartItem) => cartItem.item.id == item.id);

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'dart:async';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:loading_animation_widget/loading_animation_widget.dart';
 
 class SplashScreen extends StatefulWidget {
   @override
@@ -58,9 +57,9 @@ class _SplashScreenState extends State<SplashScreen> {
             ),
            
             const SizedBox(height: 20),
-            LoadingAnimationWidget.waveDots(
+            CircularProgressIndicator(
               color: Colors.white,
-              size: 50,
+              strokeWidth: 3,
             ),
             Text(
               'Created by Najwa Chava S.',
